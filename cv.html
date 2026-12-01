@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galym Satybaldin CV</title>
+  <meta name="description" content="CV of Galym Satybaldin, Robotics and Mechatronics student at KBTU.">
+  <style>
+    /* Layout: one A4 sheet on screen and in print, with section names in a narrow left column. */
+    :root {
+      color-scheme: light;
+      --page: #e3eae7;
+      --sheet: #ffffff;
+      --ink: #14221f;
+      --muted: #50625d;
+      --rule: #c6d2ce;
+      --board: #0b6653;
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 9.4pt/1.36 "Segoe UI", Arial, sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--board); }
+    :focus-visible { outline: 3px solid var(--board); outline-offset: 3px; }
+
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: 210mm; margin: 0 auto; padding: 16px; font-size: 11pt; }
+    .sheet { width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto 32px; padding: 12mm 16mm; background: var(--sheet); }
+
+    header { padding-bottom: 4mm; }
+    h1 { font-size: 22pt; line-height: 1.1; letter-spacing: -0.02em; }
+    .role { margin-top: 1mm; color: var(--board); font-size: 11.5pt; font-weight: 600; }
+    .links { margin-top: 1mm; }
+
+    section { display: grid; grid-template-columns: 25mm minmax(0, 1fr); gap: 5mm; padding-block: 2.8mm; border-top: 1px solid var(--rule); }
+    h2 { color: var(--board); font-size: 10pt; }
+    h3 { font-size: 10pt; }
+    .items { display: grid; gap: 2.2mm; }
+    .lines { display: grid; gap: 0.6mm; }
+    .title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6mm; }
+    .title span { color: var(--muted); }
+
+    @media screen and (max-width: 600px) {
+      body { font-size: 11.5pt; line-height: 1.45; }
+      h2, h3 { font-size: 12pt; }
+      .sheet { min-height: 0; margin-bottom: 0; padding: 28px 18px; }
+      section { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 18px; }
+      .items { gap: 16px; }
+      .lines { gap: 8px; }
+    }
+    @media print {
+      body { background: var(--sheet); }
+      .bar { display: none; }
+      .sheet { width: 210mm; min-height: 0; margin: 0; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="CV">
+    <a href="index.html">Back to portfolio</a>
+    <a href="Galym-Satybaldin-CV.pdf" download>Download PDF</a>
+  </nav>
+
+  <main class="sheet">
+    <header>
+      <h1>Galym Satybaldin</h1>
+      <p class="role">Robotics and Mechatronics Student</p>
+      <p class="links">Almaty, Kazakhstan | <a href="mailto:galym.satybaldin01@gmail.com">galym.satybaldin01@gmail.com</a> | <a href="https://github.com/Galym-Satybaldin">github.com/Galym-Satybaldin</a></p>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>Third-year Robotics and Mechatronics student at Kazakh-British Technical University (KBTU), with coursework and project experience in robotics, embedded systems, control, PLCs, ROS 2, drone simulation and machine learning.</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div>
+        <div class="title"><h3>Kazakh-British Technical University (KBTU)</h3><span>Almaty, Kazakhstan</span></div>
+        <p>BSc in Robotics and Mechatronics, third-year student</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="lines">
+        <p><strong>Programming and data:</strong> Python, C++, NumPy, pandas, scikit-learn, XGBoost, Streamlit, model evaluation</p>
+        <p><strong>Robotics and embedded:</strong> ROS 2 (Humble), ESP32, Arduino, motor drivers, sensors, LiDAR, PWM, PID control</p>
+        <p><strong>Simulation and vision:</strong> NVIDIA Isaac Sim, OpenCV, MediaPipe</p>
+        <p><strong>Automation:</strong> Siemens S7-1200 PLC, TIA Portal, WinCC/HMI, timers, counters, motion-control concepts</p>
+        <p><strong>Tools:</strong> Fusion 360, Ubuntu/Linux, Git, pytest, Vitest</p>
+        <p><strong>Foundations:</strong> electronics, sensor and actuator interfacing, control systems, testing and debugging</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="items">
+        <article>
+          <div class="title"><h3>VTOL fixed-wing drone simulation</h3><span>NVIDIA Isaac Sim</span></div>
+          <p>Imported my 3D model into Isaac Sim and made it fly in hover mode, like a quadcopter, and in cruise mode, like a plane. Videos: <a href="https://www.youtube.com/shorts/uiLvu6RPG6k">hover</a>, <a href="https://www.youtube.com/shorts/b3feguMiPB4">cruise</a></p>
+        </article>
+        <article>
+          <div class="title"><h3>Line follower robot (11 Vipers)</h3><span>C++, ESP32 | 2026</span></div>
+          <p>Control code that follows a line using four infrared sensors and PD steering. Tested on two tracks. <a href="https://github.com/Galym-Satybaldin/Line_Follower_Sirius1">Code</a></p>
+        </article>
+        <article>
+          <div class="title"><h3>Maze solver</h3><span>Python, ROS 2, LiDAR | 2026</span></div>
+          <p>Right-wall-following code that checks LiDAR distances in five directions. <a href="https://github.com/Galym-Satybaldin/MicroControllersInRobotics">Code</a></p>
+        </article>
+        <article>
+          <div class="title"><h3>PL Style Predictor (in progress)</h3><span>Python, scikit-learn, XGBoost | 2026</span></div>
+          <p>Machine learning pipeline for Premier League match results, with season simulation and tests for data leakage. <a href="https://github.com/Galym-Satybaldin/pl-style-predictor">Code</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Coursework</h2>
+      <div class="items">
+        <article>
+          <div class="title"><h3>Camera-based gesture control for a mobile robot</h3><span>ROS 2, MediaPipe, OpenCV</span></div>
+          <p>Connected hand-gesture recognition to ROS 2 motion commands for moving forward and backward. Worked with ROS 2 topics and TurtleBot3.</p>
+        </article>
+        <article>
+          <div class="title"><h3>Audio classification</h3><span>MFCC features, KNN, Random Forest</span></div>
+          <p>Compared two models using accuracy and macro F1. Best recorded result: Random Forest with 13 MFCC features, with 0.479 test accuracy and 0.4783 macro F1.</p>
+        </article>
+        <article>
+          <div class="title"><h3>PLC and HMI automation</h3><span>Siemens S7-1200, TIA Portal, WinCC</span></div>
+          <p>Built and simulated control tasks with start/stop logic, timers, counters, alarms and HMI controls.</p>
+        </article>
+        <article>
+          <div class="title"><h3>Smart Campus booking system</h3><span>TypeScript, Vitest</span></div>
+          <p>Worked on booking rules, acceptance criteria and automated tests for room scheduling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <p><strong>English language tutor:</strong> online and private lessons</p>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Kazakh, Russian, English (IELTS Academic 7.5, C1)</p>
+    </section>
+  </main>
+</body>
+</html>

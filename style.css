@@ -144,18 +144,32 @@ figcaption { max-width: 65ch; color: var(--muted); font-size: 0.875rem; line-hei
 .detail { display: grid; align-content: start; justify-items: start; gap: 0.9rem; max-width: 65ch; }
 .detail a { font-weight: 600; }
 
-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 2rem 3rem;
+.avatar { width: 8rem; height: 8rem; border-radius: 50%; object-fit: cover; }
+.intro .role { margin-top: 0.75rem; color: var(--board); font-weight: 600; }
+
+.skills { padding-bottom: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 2rem; }
+.skills h2 { margin-bottom: 1.75rem; }
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem clamp(2rem, 5vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
 }
-footer p { color: var(--muted); }
-footer a { overflow-wrap: anywhere; }
+.skill-grid ul { display: grid; gap: 0.8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.skill-grid li { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.skill-grid strong { display: block; color: var(--ink); font-size: 1.0625rem; font-weight: 600; }
+
+footer { display: grid; gap: 1.25rem; padding-block: 0 4rem; }
+.contact { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+.contact dd { font-family: var(--font); overflow-wrap: anywhere; }
 
 @media (max-width: 52rem) {
   .hero, .project { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 36rem) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

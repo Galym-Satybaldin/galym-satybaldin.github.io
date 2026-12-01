@@ -17,17 +17,27 @@
   <header class="wrap top">
     <a class="name" href="#top">Galym Satybaldin</a>
     <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="https://github.com/Galym-Satybaldin">GitHub</a>
+      <a href="cv.html">CV</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="wrap hero">
       <div class="intro">
-        <h1>Robots, drone flight and football forecasting.</h1>
-        <p>I'm Galym. My projects include a simulated VTOL drone, a line-following robot, a LiDAR maze solver, and a machine learning pipeline for Premier League matches.</p>
-        <a class="button primary" href="#projects">See the projects</a>
+        <img class="avatar" src="media/profile.jpg" width="128" height="128" alt="Galym Satybaldin">
+        <div>
+          <h1>Galym Satybaldin</h1>
+          <p class="role">Robotics and Mechatronics Student</p>
+        </div>
+        <p>I'm a third-year student at Kazakh-British Technical University (KBTU) in Almaty. I work on robotics, embedded systems, automation, drone simulation and machine learning.</p>
+        <div class="controls">
+          <a class="button primary" href="cv.html">View my CV</a>
+          <a class="button" href="Galym-Satybaldin-CV.pdf" download>Download CV (PDF)</a>
+        </div>
       </div>
 
       <figure class="demo">
@@ -46,6 +56,75 @@
         </div>
         <figcaption>A simplified browser simulation. It uses the sensor rules, control settings and motor limits from my <a href="https://github.com/Galym-Satybaldin/Line_Follower_Sirius1">ESP32 line follower</a>. The track and the robot's size and movement are modelled for this page.</figcaption>
       </figure>
+    </section>
+
+    <section class="wrap skills" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="skill-grid">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>Kazakh-British Technical University (KBTU)</strong> BSc in Robotics and Mechatronics, third-year student. Almaty, Kazakhstan.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages and experience</h3>
+          <ul>
+            <li><strong>Kazakh, Russian and English</strong> English: IELTS Academic 7.5 (C1)</li>
+            <li><strong>English language tutor</strong> Online and private lessons</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skill-grid">
+        <div>
+          <h3>Programming and data</h3>
+          <ul>
+            <li><strong>Python and C++</strong> Maze solver, PL Style Predictor, line follower</li>
+            <li><strong>NumPy, pandas, scikit-learn, XGBoost and Streamlit</strong> PL Style Predictor</li>
+            <li><strong>Data analysis and model evaluation</strong> Audio classification</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Robotics and embedded systems</h3>
+          <ul>
+            <li><strong>ESP32, Arduino, motor drivers, PWM and PID control</strong> Line follower</li>
+            <li><strong>ROS 2 (Humble), LiDAR and robot control</strong> Maze solver, gesture control</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Simulation and computer vision</h3>
+          <ul>
+            <li><strong>NVIDIA Isaac Sim</strong> VTOL drone</li>
+            <li><strong>OpenCV and MediaPipe</strong> Gesture control</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Automation and control</h3>
+          <ul>
+            <li><strong>Siemens S7-1200, TIA Portal and WinCC/HMI</strong> PLC and HMI coursework</li>
+            <li><strong>Timers, counters and motion-control concepts</strong></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Engineering tools</h3>
+          <ul>
+            <li><strong>Fusion 360, Ubuntu/Linux and Git</strong></li>
+            <li><strong>pytest and Vitest</strong> PL Style Predictor, Smart Campus</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Foundations</h3>
+          <ul>
+            <li><strong>Electronics and control systems</strong></li>
+            <li><strong>Connecting sensors and actuators</strong></li>
+            <li><strong>Testing and debugging</strong></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="wrap projects" id="projects" aria-labelledby="projects-title">
@@ -129,11 +208,59 @@
         </div>
       </article>
     </section>
+
+    <section class="wrap projects" id="coursework" aria-labelledby="coursework-title">
+      <h2 id="coursework-title">Coursework</h2>
+
+      <article class="project">
+        <div>
+          <h3>Camera-based gesture control</h3>
+          <p class="tech">ROS 2, MediaPipe, OpenCV, TurtleBot3</p>
+        </div>
+        <div class="detail">
+          <p>I connected camera-based hand-gesture recognition to ROS 2 motion commands for a mobile robot. Different gestures move it forward and backward.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Audio classification</h3>
+          <p class="tech">MFCC features, K-nearest neighbors, Random Forest</p>
+        </div>
+        <div class="detail">
+          <p>I compared two models using accuracy and macro F1. The best recorded result was 0.479 test accuracy and 0.4783 macro F1, using Random Forest with 13 MFCC features.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>PLC and HMI automation</h3>
+          <p class="tech">Siemens S7-1200, TIA Portal, WinCC</p>
+        </div>
+        <div class="detail">
+          <p>I built and simulated control tasks with start/stop logic, timers, counters, alarms and HMI controls.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Smart Campus booking system</h3>
+          <p class="tech">TypeScript, Vitest</p>
+        </div>
+        <div class="detail">
+          <p>I worked on booking rules, acceptance criteria and automated tests for room scheduling.</p>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer class="wrap">
-    <p>Find more of my work on GitHub.</p>
-    <a href="https://github.com/Galym-Satybaldin">github.com/Galym-Satybaldin</a>
+  <footer class="wrap" id="contact">
+    <h2>Contact</h2>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:galym.satybaldin01@gmail.com">galym.satybaldin01@gmail.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/Galym-Satybaldin">github.com/Galym-Satybaldin</a></dd></div>
+      <div><dt>CV</dt><dd><a href="Galym-Satybaldin-CV.pdf">Open the PDF</a></dd></div>
+    </dl>
   </footer>
 
   <script src="script.js"></script>
