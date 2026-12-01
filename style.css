@@ -129,6 +129,7 @@ figcaption { max-width: 65ch; color: var(--muted); font-size: 0.875rem; line-hei
   font-weight: 600;
 }
 .clip { width: 100%; max-width: 17rem; margin-top: 1.25rem; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0 1rem; }
 .clip iframe, .clip video {
   display: block;
   width: 100%;
