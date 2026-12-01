@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galym Satybaldin</title>
+  <meta name="description" content="Robotics, drone simulation and machine learning projects by Galym Satybaldin.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="wrap top">
+    <a class="name" href="#top">Galym Satybaldin</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/Galym-Satybaldin">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero">
+      <div class="intro">
+        <h1>Robots, drone flight and football forecasting.</h1>
+        <p>I'm Galym. My projects include a simulated VTOL drone, a line-following robot, a LiDAR maze solver, and a machine learning pipeline for Premier League matches.</p>
+        <a class="button primary" href="#projects">See the projects</a>
+      </div>
+
+      <figure class="demo">
+        <canvas id="track" width="640" height="400" role="img" aria-label="Simulation of a small robot following a closed, curving line using four sensors">A simulated robot follows a curving line.</canvas>
+        <div class="panel">
+          <dl>
+            <div><dt>Sensors</dt><dd id="sensors" class="leds"><i></i><i></i><i></i><i></i></dd></div>
+            <div><dt>Error</dt><dd id="error">0</dd></div>
+            <div><dt>Left motor</dt><dd id="left">120</dd></div>
+            <div><dt>Right motor</dt><dd id="right">120</dd></div>
+          </dl>
+          <div class="controls">
+            <button class="button" id="toggle" type="button">Pause</button>
+            <button class="button" id="nudge" type="button">Nudge robot</button>
+          </div>
+        </div>
+        <figcaption>A simplified browser simulation. It uses the sensor rules, control settings and motor limits from my <a href="https://github.com/Galym-Satybaldin/Line_Follower_Sirius1">ESP32 line follower</a>. The track and the robot's size and movement are modelled for this page.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <article class="project">
+        <div>
+          <h3>VTOL fixed-wing drone</h3>
+          <p class="tech">NVIDIA Isaac Sim, 3D model, flight simulation</p>
+          <figure class="clip">
+            <iframe src="https://www.youtube-nocookie.com/embed/b3feguMiPB4" title="VTOL fixed-wing drone flying in cruise mode in Isaac Sim" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <figcaption>Cruise mode test in Isaac Sim.</figcaption>
+          </figure>
+        </div>
+        <div class="detail">
+          <p>A simulated aircraft that combines two ways of flying. In quadcopter mode, it flies like a multirotor drone. In plane mode, it flies on its fixed wings. VTOL stands for vertical take-off and landing.</p>
+          <p>I imported my 3D model of the drone into NVIDIA Isaac Sim and made it fly in both modes. The video shows a plane-mode test, with the drone flying through a scene of block-shaped buildings.</p>
+          <a href="https://youtube.com/shorts/b3feguMiPB4">Watch the cruise mode test on YouTube</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Line follower</h3>
+          <p class="tech">C++, ESP32, infrared sensors</p>
+          <figure class="clip">
+            <video controls muted playsinline preload="none" width="352" height="640" poster="media/line-follower.jpg" aria-label="The line-following robot driving on two test tracks. This video has no sound.">
+              <source src="media/line-follower.mp4" type="video/mp4">
+              <a href="media/line-follower.mp4">Watch the line follower video</a>
+            </video>
+            <figcaption>The real robot on two test tracks (no sound).</figcaption>
+          </figure>
+        </div>
+        <div class="detail">
+          <p>A real robot that follows a black line. Four infrared sensors estimate how far it has drifted, and a PID controller adjusts the left and right motor speeds to bring it back. If all four sensors lose the line, the robot turns in the direction it last needed to correct.</p>
+          <p>It currently runs as a PD controller: Kp is 45, Kd is 35, and Ki is 0. The code is labelled 11 Vipers.</p>
+          <a href="https://github.com/Galym-Satybaldin/Line_Follower_Sirius1">View the line follower code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Maze solver</h3>
+          <p class="tech">Python, ROS 2, LiDAR</p>
+        </div>
+        <div class="detail">
+          <p>A ROS 2 node written to steer a robot through a maze by following the wall on its right. It checks LiDAR distances in five directions and is set to send a movement command 10 times a second.</p>
+          <p>It turns left when the way ahead is blocked and right when a gap opens. Otherwise, it aims to stay 0.32 m from the wall.</p>
+          <a href="https://github.com/Galym-Satybaldin/MicroControllersInRobotics">View the maze solver code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>PL Style Predictor</h3>
+          <p class="tech">Python, scikit-learn, XGBoost, Streamlit</p>
+          <p class="status">In progress</p>
+        </div>
+        <div class="detail">
+          <p>A machine learning pipeline for estimating the chances of a home win, draw or away win in Premier League matches. The code includes logistic regression, random forest and XGBoost models, a season simulator and a Streamlit dashboard.</p>
+          <p>Form features use only earlier matches, so a result can't leak into its own prediction. The project also includes tests for data leakage and time-based data splits.</p>
+          <a href="https://github.com/Galym-Satybaldin/pl-style-predictor">View the predictor code</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Python labs</h3>
+          <p class="tech">Python</p>
+        </div>
+        <div class="detail">
+          <p>My early Python exercises, covering strings, collections, loops, functions and classes.</p>
+          <a href="https://github.com/Galym-Satybaldin/PP2_labs">View the Python labs</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Find more of my work on GitHub.</p>
+    <a href="https://github.com/Galym-Satybaldin">github.com/Galym-Satybaldin</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
